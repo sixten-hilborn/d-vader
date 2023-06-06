@@ -1,2 +1,4 @@
 Jinja2
 flask
+html2image
+Pillow
