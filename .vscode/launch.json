@@ -1,0 +1,22 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "dvader - main app",
+            "type": "python",
+            "request": "launch",
+            "module": "dvader",
+            "justMyCode": true
+        },
+        {
+            "name": "dvader.webserver - web server for development",
+            "type": "python",
+            "request": "launch",
+            "module": "dvader.webserver",
+            "justMyCode": true
+        },
+    ]
+}
