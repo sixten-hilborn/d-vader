@@ -7,7 +7,7 @@
   display: grid;
   border: solid;
   border-color: plum;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
   column-gap: 1em;
 }
 
@@ -15,19 +15,15 @@
   border: dotted;
   border-color: palevioletred;
 }
-.weather-box {
-  border: dotted;
-  border-color: palevioletred;
+.box.weather {
   grid-column-start: 1;
-  grid-column-end: 2;
+  grid-column-end: 3;
   grid-row-start: 1;
   grid-row-end: 4;
 }
-.cal-box {
-  border: dotted;
-  border-color: palevioletred;
-  grid-column-start: 2;
-  grid-column-end: 2;
+.box.cal {
+  grid-column-start: 3;
+  grid-column-end: 4;
   grid-row-start: 1;
   grid-row-end: 4;
 }
