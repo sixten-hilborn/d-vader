@@ -1,9 +1,11 @@
 from typing import NamedTuple, Tuple
+from datetime import datetime
 
 
 class Model(NamedTuple):
     size: Tuple[int, int]
     weather: str
+    datetime: datetime
 
     @property
     def width(self):
@@ -15,4 +17,4 @@ class Model(NamedTuple):
 
 
 def test_data(size: Tuple[int, int]):
-    return Model(size=size, weather="Weather: Sunny!")
+    return Model(size=size, weather="Weather: Sunny!", datetime=datetime.now())

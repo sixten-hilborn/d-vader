@@ -12,8 +12,8 @@
     </div>
     <div class="wrapper">
       <div class="weather-box">{{ model.weather }}</div>
-      <div class="box">Date</div>
-      <div class="box">Time</div>
+      <div class="box">Date: {{ model.datetime.strftime('%A, %d %b') }}</div>
+      <div class="box">Time: {{ model.datetime.strftime('%H:%M') }}</div>
       <div class="cal-box">Calendar</div>
     </div>
   </div>
