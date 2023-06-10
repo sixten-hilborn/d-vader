@@ -8,6 +8,7 @@
   border: solid;
   border-color: plum;
   grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 2fr 2fr;
   column-gap: 1em;
 }
 
