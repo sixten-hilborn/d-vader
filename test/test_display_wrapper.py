@@ -1,4 +1,4 @@
-from dvader.display_wrapper import DisplayWrapper
+from dvader.display_wrapper import DisplayWrapper, create_display_wrapper
 from PIL.Image import Image
 import unittest
 
@@ -12,6 +12,18 @@ class TestDisplayWrapper(unittest.TestCase):
         self.assertEqual(self.mock.init_count, 0)
         self.wrapper.init()
         self.assertEqual(self.mock.init_count, 1)
+
+    def test_shutdown(self):
+        self.assertEqual(self.mock.init_count, 0)
+        self.wrapper.init()
+        self.assertEqual(self.mock.init_count, 1)
+        self.assertEqual(self.mock.sleep_count, 0)
+        self.assertEqual(self.mock.clear_count, 1)
+
+        self.wrapper.shutdown()
+        self.assertEqual(self.mock.init_count, 1)
+        self.assertEqual(self.mock.sleep_count, 1)
+        self.assertEqual(self.mock.clear_count, 2)
 
     def test_show(self):
         self.assertEqual(self.mock.display_count, 0)
@@ -64,6 +76,26 @@ class TestDisplayWrapper(unittest.TestCase):
         result = self.wrapper.wait_until(lambda: False)
         self.assertFalse(result)
         self.assertEqual(self.mock.render_count, 1)
+
+
+class TestDisplayWrapperContextManager(unittest.TestCase):
+    def test_shutdown_after_noop(self):
+        mock = DisplayMock()
+        self.assertEqual(mock.init_count, 0)
+        with create_display_wrapper(mock):
+            pass
+        self.assertEqual(mock.init_count, 0)
+        self.assertEqual(mock.clear_count, 1)
+        self.assertEqual(mock.sleep_count, 1)
+
+    def test_always_shutdown_after_init(self):
+        mock = DisplayMock()
+        self.assertEqual(mock.init_count, 0)
+        with create_display_wrapper(mock) as wrapper:
+            wrapper.init()
+        self.assertEqual(mock.init_count, 1)
+        self.assertEqual(mock.clear_count, 2)
+        self.assertEqual(mock.sleep_count, 1)
 
 
 class DisplayMockNoRender:

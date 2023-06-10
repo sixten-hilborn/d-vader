@@ -1,4 +1,6 @@
 from PIL.Image import Image
+import contextlib
+import logging
 import time
 from .config import get_default_resolution, get_default_display_driver_name
 from .protocols import DisplayProtocol
@@ -11,6 +13,11 @@ class DisplayWrapper:
     def init(self):
         self.display.init()
         self.display.Clear()
+
+    def shutdown(self):
+        logging.debug('Shutting down display')
+        self.display.Clear()
+        self.sleep()
 
     def show(self, image: Image):
         self.display.display(self.display.getbuffer(image))
@@ -30,6 +37,16 @@ class DisplayWrapper:
     @property
     def size(self):
         return (self.display.width, self.display.height)
+
+
+@contextlib.contextmanager
+def create_display_wrapper(display: DisplayProtocol):
+    wrapper = DisplayWrapper(display)
+    try:
+        yield wrapper
+    finally:
+        # Always shutdown (clear&sleep) display to avoid burn-in effects in hardware
+        wrapper.shutdown()
 
 
 def create_default_display(
