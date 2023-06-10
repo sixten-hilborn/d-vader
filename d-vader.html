@@ -19,6 +19,10 @@
         {% else %}
           No temperature available.
         {% endif %}
+        <img
+          src="{{ url_for('static',
+        filename='climacell_mostly_clear_day.svg')}}"
+        />
       </div>
       <div class="box">Date: {{ "{0:%a}, {1} {0:%b}".format(model.datetime, model.datetime.day) }}</div>
       <div class="box time">{{ model.datetime.strftime('%H:%M') }}</div>
