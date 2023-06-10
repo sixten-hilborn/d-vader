@@ -18,12 +18,12 @@ class TestDisplayWrapper(unittest.TestCase):
         self.wrapper.init()
         self.assertEqual(self.mock.init_count, 1)
         self.assertEqual(self.mock.sleep_count, 0)
-        self.assertEqual(self.mock.clear_count, 1)
+        self.assertEqual(self.mock.clear_count, 0)
 
         self.wrapper.shutdown()
         self.assertEqual(self.mock.init_count, 1)
         self.assertEqual(self.mock.sleep_count, 1)
-        self.assertEqual(self.mock.clear_count, 2)
+        self.assertEqual(self.mock.clear_count, 1)
 
     def test_show(self):
         self.assertEqual(self.mock.display_count, 0)
@@ -84,7 +84,7 @@ class TestDisplayWrapperContextManager(unittest.TestCase):
         self.assertEqual(mock.init_count, 0)
         with create_display_wrapper(mock):
             pass
-        self.assertEqual(mock.init_count, 0)
+        self.assertEqual(mock.init_count, 1)
         self.assertEqual(mock.clear_count, 1)
         self.assertEqual(mock.sleep_count, 1)
 
@@ -94,7 +94,7 @@ class TestDisplayWrapperContextManager(unittest.TestCase):
         with create_display_wrapper(mock) as wrapper:
             wrapper.init()
         self.assertEqual(mock.init_count, 1)
-        self.assertEqual(mock.clear_count, 2)
+        self.assertEqual(mock.clear_count, 1)
         self.assertEqual(mock.sleep_count, 1)
 
 

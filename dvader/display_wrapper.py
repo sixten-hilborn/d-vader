@@ -9,13 +9,16 @@ from .protocols import DisplayProtocol
 class DisplayWrapper:
     def __init__(self, display: DisplayProtocol):
         self.display = display
+        self.is_inited = False
 
     def init(self):
         self.display.init()
-        self.display.Clear()
+        self.is_inited = True
 
     def shutdown(self):
         logging.debug('Shutting down display')
+        if not self.is_inited:
+            self.init()
         self.display.Clear()
         self.sleep()
 
@@ -24,6 +27,7 @@ class DisplayWrapper:
 
     def sleep(self):
         self.display.sleep()
+        self.is_inited = False
 
     def wait_until(self, predicate):
         while not predicate():
