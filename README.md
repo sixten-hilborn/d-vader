@@ -9,6 +9,7 @@ App to display weather data and other interesting information on an E-paper disp
 ```bash
 python -m venv .env
 source .env/Scripts/activate  # Windows
+source .env/bin/activate  # Linux
 ```
 
 Install Python dependencies:

@@ -14,7 +14,7 @@ class EpdEmulator:
         pygame.quit()
 
     def init(self):
-        pass
+        return 0
 
     def getbuffer(self, image: Image):
         image = image.convert(mode='RGB')

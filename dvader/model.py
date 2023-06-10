@@ -1,11 +1,18 @@
-from typing import NamedTuple
+from typing import NamedTuple, Tuple
 
 
 class Model(NamedTuple):
-    width: int
-    height: int
+    size: Tuple[int, int]
     weather: str
 
+    @property
+    def width(self):
+        return self.size[0]
 
-def test_data():
-    return Model(width=800, height=480, weather="Weather: Sunny!")
+    @property
+    def height(self):
+        return self.size[1]
+
+
+def test_data(size: Tuple[int, int]):
+    return Model(size=size, weather="Weather: Sunny!")

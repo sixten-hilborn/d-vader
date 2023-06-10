@@ -13,7 +13,7 @@ class TestRenderHtml(unittest.TestCase):
             with open(template_dir / filename, "w") as f:
                 f.write("<body>{{ model.width }}</body>")
             html_file = generate_html_file(
-                Model(width=400, height=0, weather=""),
+                Model(size=(400, 0), weather=""),
                 template_filename=filename,
                 template_dir=template_dir,
             )
