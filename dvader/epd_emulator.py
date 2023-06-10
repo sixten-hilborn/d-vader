@@ -16,6 +16,9 @@ class EpdEmulator:
     def init(self):
         return 0
 
+    def Clear(self):
+        pass
+
     def getbuffer(self, image: Image):
         image = image.convert(mode='RGB')
         return pygame.image.frombuffer(
@@ -25,15 +28,18 @@ class EpdEmulator:
         self.image_to_display = image
 
     def sleep(self):
+        pass
+
+    def render(self):
         running = True
-        while running:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    running = False
-            self.window.fill("white")
-            if self.image_to_display:
-                self.window.blit(self.image_to_display, (0, 0))
-            pygame.display.flip()
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+        self.window.fill("white")
+        if self.image_to_display:
+            self.window.blit(self.image_to_display, (0, 0))
+        pygame.display.flip()
+        return running
 
     @property
     def width(self):

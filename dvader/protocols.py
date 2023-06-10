@@ -6,6 +6,9 @@ class DisplayProtocol(Protocol):
     def init(self) -> int:
         return -1
 
+    def Clear(self):
+        pass
+
     def getbuffer(self, image: Image) -> Any:
         pass
 
