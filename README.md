@@ -9,6 +9,7 @@ App to display weather data and other interesting information on an E-paper disp
 ```bash
 python -m venv .env
 source .env/Scripts/activate  # Windows
+source .env/bin/activate  # Linux
 ```
 
 Install Python dependencies:
@@ -25,10 +26,11 @@ python -m dvader
 
 ## Development
 
-Installing additional test dependencies is a prerequisite to run tests:
+There is a web server (based on flask) that is very handy when working with the UI.
+Start it with following command and connect to it from the browser:
 
 ```bash
-pip install -r test/requirements.txt
+python -m dvader.webserver
 ```
 
 Run unit tests with:
