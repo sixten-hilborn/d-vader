@@ -2,14 +2,16 @@
 
 <head>
   <title>D-vader page</title>
-  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}" />
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="{{ url_for('static', filename='styles.css') }}"
+  />
 </head>
 
 <body class="text">
   <div style="width:{{ model.width }}px;height:{{ model.height }}px;">
-    <div>
-      <p>Weather and date and stuff</p>
-    </div>
+    <div></div>
     <div class="wrapper">
       <div class="box weather">
         {% if model.temperatures %}
@@ -20,7 +22,7 @@
         {% endif %}
       </div>
       <div class="box">Date: {{ "{0:%a}, {1} {0:%b}".format(model.datetime, model.datetime.day) }}</div>
-      <div class="box">Time: {{ model.datetime.strftime('%H:%M') }}</div>
+      <div class="box time">{{ model.datetime.strftime('%H:%M') }}</div>
       <div class="box cal">
         {% if model.calendar_entries is not none %}
           {% for event, directions, calendar in model.calendar_entries: %}
