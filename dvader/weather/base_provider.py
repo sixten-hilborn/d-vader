@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from enum import Enum, auto
 from ..model import Temperature
-from typing import NamedTuple, List, TypeVar, Generic, Iterable
+from typing import NamedTuple, List, TypeVar, Any, Iterable
 from datetime import datetime, timedelta
 import requests
 import json
@@ -10,9 +10,9 @@ import json
 T = TypeVar("T")
 
 
-class ValueRange(NamedTuple, Generic[T]):
-    min: T
-    max: T
+class ValueRange(NamedTuple):
+    min: Any
+    max: Any
 
 
 class WeatherSymbol(Enum):
@@ -26,7 +26,7 @@ class WeatherEntry(NamedTuple):
 
 
 class WeatherStatistics(NamedTuple):
-    temperatures: ValueRange[Temperature]
+    temperatures: ValueRange
     symbol: WeatherSymbol
 
 
