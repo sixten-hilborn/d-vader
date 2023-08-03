@@ -4,8 +4,10 @@
 }
 
 .wrapper {
-  width: 775px;
-  height: 400px;
+  margin-left: 45px;
+  margin-top: -10px;
+  width: 655px;
+  height: 420px;
   display: grid;
   border: solid;
   border-color: plum;
