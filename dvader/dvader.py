@@ -1,4 +1,5 @@
-from .model import test_data
+from .config import Config
+from .provider import Provider
 from .render_html import render_html_to_image, generate_html_file
 from .display_wrapper import create_default_display, create_display_wrapper
 import logging
@@ -9,15 +10,17 @@ def main():
     logging.basicConfig(level=logging.DEBUG)
 
     with create_display_wrapper(create_default_display()) as display:
+        provider = Provider(Config(size=display.size))
         running = True
         while running:
-            model = test_data(size=display.size)
+            model = provider.generate_model()
             html_content = generate_html_file(model, template_filename="d-vader.html")
             image = render_html_to_image(html_content, size=model.size)
 
             display.init()
             display.show(image)
-            # Always sleep after updating the screen to avoid unnecessary power consumption and decreased hardware lifetime
+            # Always sleep after updating the screen to avoid unnecessary power consumption
+            # and decreased hardware lifetime
             display.sleep()
 
             def time_changed():

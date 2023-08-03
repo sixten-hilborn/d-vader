@@ -1,4 +1,16 @@
 from pathlib import Path
+from typing import NamedTuple, Tuple
+
+
+class Location(NamedTuple):
+    latitude: float
+    longitude: float
+
+
+class Config(NamedTuple):
+    size: Tuple[int, int]
+    location: Location
+    email: str
 
 
 def get_dvader_dir():

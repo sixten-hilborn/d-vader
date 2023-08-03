@@ -2,9 +2,27 @@ from typing import NamedTuple, Tuple
 from datetime import datetime
 
 
+class Temperature(NamedTuple):
+    value: float
+
+    @classmethod
+    def from_celsius(cls, celsius):
+        return Temperature(celsius + 273.15)
+
+    @property
+    def celsius(self):
+        return self.value - 273.15
+
+
+class Temperatures(NamedTuple):
+    current: Temperature
+    min: Temperature
+    max: Temperature
+
+
 class Model(NamedTuple):
     size: Tuple[int, int]
-    weather: str
+    temperatures: Temperatures
     datetime: datetime
 
     @property
@@ -17,4 +35,12 @@ class Model(NamedTuple):
 
 
 def test_data(size: Tuple[int, int]):
-    return Model(size=size, weather="Weather: Sunny!", datetime=datetime.now())
+    return Model(
+        size=size,
+        temperatures=Temperatures(
+            current=Temperature(0),
+            min=Temperature.from_celsius(-18),
+            max=Temperature.from_celsius(32),
+        ),
+        datetime=datetime.now(),
+    )

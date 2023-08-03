@@ -4,3 +4,5 @@ html2image
 Pillow
 pygame
 waveshare-epaper; sys_platform == 'linux'
+requests
+python-dateutil

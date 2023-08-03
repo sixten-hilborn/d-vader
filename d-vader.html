@@ -11,7 +11,7 @@
       <p>Weather and date and stuff</p>
     </div>
     <div class="wrapper">
-      <div class="weather-box">{{ model.weather }}</div>
+      <div class="weather-box">{{ "{:.1f}".format(model.temperatures.current.celsius) }} °C ({{ "{:.1f}".format(model.temperatures.min.celsius) }} - {{ "{:.1f}".format(model.temperatures.max.celsius) }} °C)</div>
       <div class="box">Date: {{ model.datetime.strftime('%A, %d %b') }}</div>
       <div class="box">Time: {{ model.datetime.strftime('%H:%M') }}</div>
       <div class="cal-box">Calendar</div>
