@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import NamedTuple, Tuple
+from typing import NamedTuple, Tuple, Optional
 
 
 class Location(NamedTuple):
@@ -9,8 +9,8 @@ class Location(NamedTuple):
 
 class Config(NamedTuple):
     size: Tuple[int, int]
-    location: Location
-    email: str
+    location: Optional[Location] = None
+    email: Optional[str] = None
 
 
 def get_dvader_dir():

@@ -1,4 +1,4 @@
-from typing import NamedTuple, Tuple
+from typing import NamedTuple, Tuple, Optional
 from datetime import datetime
 
 
@@ -22,7 +22,7 @@ class Temperatures(NamedTuple):
 
 class Model(NamedTuple):
     size: Tuple[int, int]
-    temperatures: Temperatures
+    temperatures: Optional[Temperatures]
     datetime: datetime
 
     @property
