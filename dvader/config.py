@@ -1,4 +1,30 @@
 from pathlib import Path
+from typing import NamedTuple, Tuple, Optional, List
+
+
+class Location(NamedTuple):
+    latitude: float
+    longitude: float
+
+
+class Calendar(NamedTuple):
+    name: str
+    service: str
+    calendar_id: str
+
+
+class Directions(NamedTuple):
+    service: str
+    key: str
+
+
+class Config(NamedTuple):
+    size: Tuple[int, int]
+    location: Optional[Location] = None
+    email: Optional[str] = None
+    address: Optional[str] = None
+    calendars: List[Calendar] = []
+    directions: Optional[Directions] = None
 
 
 def get_dvader_dir():

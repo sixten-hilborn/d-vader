@@ -4,3 +4,9 @@ html2image
 Pillow
 pygame
 waveshare-epaper; sys_platform == 'linux'
+requests
+python-dateutil
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+googlemaps
