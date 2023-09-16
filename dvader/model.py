@@ -1,5 +1,8 @@
-from typing import NamedTuple, Tuple, Optional
+from typing import NamedTuple, Tuple, Optional, List
 from datetime import datetime
+from .calendar.base_provider import CalendarEvent
+from .directions.base_provider import Directions
+from .config import Calendar
 
 
 class Temperature(NamedTuple):
@@ -20,9 +23,16 @@ class Temperatures(NamedTuple):
     max: Temperature
 
 
+class CalendarEntry(NamedTuple):
+    event: CalendarEvent
+    directions: List[Directions]
+    calendar: Calendar
+
+
 class Model(NamedTuple):
     size: Tuple[int, int]
     temperatures: Optional[Temperatures]
+    calendar_entries: List[CalendarEntry]
     datetime: datetime
 
     @property
@@ -42,5 +52,6 @@ def test_data(size: Tuple[int, int]):
             min=Temperature.from_celsius(-18),
             max=Temperature.from_celsius(32),
         ),
+        calendar_entries=[],
         datetime=datetime.now(),
     )

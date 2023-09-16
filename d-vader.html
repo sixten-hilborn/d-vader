@@ -21,7 +21,17 @@
       </div>
       <div class="box">Date: {{ "{0:%a}, {1} {0:%b}".format(model.datetime, model.datetime.day) }}</div>
       <div class="box">Time: {{ model.datetime.strftime('%H:%M') }}</div>
-      <div class="cal-box">Calendar</div>
+      <div class="cal-box">
+        {% for event, directions, calendar in model.calendar_entries: %}
+          {{calendar.name[0]}} {{event.time.start.strftime('%H:%M')}} {{event.summary}}
+          {% if directions|length >= 2 and directions[0].details.line_name is not defined and directions[1].details.line_name is defined: %}
+            🚶 {{directions[0].departure_time.strftime("%H:%M")}} →
+            <img src="{{directions[1].details.icon_url}}" width="16" height="16">
+            {{directions[1].details.line_name}} {{directions[1].details.destination_name}} at {{directions[1].departure_time.strftime("%H:%M")}}
+          {% endif %}
+          <br/>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </body>
