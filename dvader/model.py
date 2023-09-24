@@ -32,7 +32,7 @@ class CalendarEntry(NamedTuple):
 class Model(NamedTuple):
     size: Tuple[int, int]
     temperatures: Optional[Temperatures]
-    calendar_entries: List[CalendarEntry]
+    calendar_entries: Optional[List[CalendarEntry]]
     datetime: datetime
 
     @property
