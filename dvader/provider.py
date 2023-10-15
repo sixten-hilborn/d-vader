@@ -17,7 +17,7 @@ class Provider:
         calendar_entries = self._get_calendar()
 
         return Model(
-            size=self.config.size,
+            size=self.config.display.size,
             temperatures=temperatures,
             calendar_entries=calendar_entries,
             datetime=datetime.now(),

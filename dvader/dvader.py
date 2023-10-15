@@ -1,4 +1,4 @@
-from .config import Config
+from .config import load_or_default as load_or_default_config
 from .provider import Provider
 from .render_html import render_html_to_image, generate_html_file
 from .display_wrapper import create_default_display, create_display_wrapper
@@ -9,8 +9,9 @@ from datetime import datetime
 def main():
     logging.basicConfig(level=logging.DEBUG)
 
-    with create_display_wrapper(create_default_display()) as display:
-        provider = Provider(Config(size=display.size))
+    config = load_or_default_config()
+    with create_display_wrapper(create_default_display(config.display)) as display:
+        provider = Provider(config)
         running = True
         while running:
             model = provider.generate_model()

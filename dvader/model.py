@@ -42,16 +42,3 @@ class Model(NamedTuple):
     @property
     def height(self):
         return self.size[1]
-
-
-def test_data(size: Tuple[int, int]):
-    return Model(
-        size=size,
-        temperatures=Temperatures(
-            current=Temperature(0),
-            min=Temperature.from_celsius(-18),
-            max=Temperature.from_celsius(32),
-        ),
-        calendar_entries=[],
-        datetime=datetime.now(),
-    )

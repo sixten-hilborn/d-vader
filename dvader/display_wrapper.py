@@ -2,7 +2,7 @@ from PIL.Image import Image
 import contextlib
 import logging
 import time
-from .config import get_default_resolution, get_default_display_driver_name
+from .config import Display as DisplayConfig
 from .protocols import DisplayProtocol
 
 
@@ -16,7 +16,7 @@ class DisplayWrapper:
         self.is_inited = True
 
     def shutdown(self):
-        logging.debug('Shutting down display')
+        logging.debug("Shutting down display")
         if not self.is_inited:
             self.init()
         self.display.Clear()
@@ -53,16 +53,14 @@ def create_display_wrapper(display: DisplayProtocol):
         wrapper.shutdown()
 
 
-def create_default_display(
-    display_driver_name=get_default_display_driver_name(), size=get_default_resolution()
-) -> DisplayProtocol:
+def create_default_display(display_config: DisplayConfig) -> DisplayProtocol:
     try:
-        import epaper
+        import epaper  # type: ignore
 
-        display = epaper.epaper(display_driver_name).EPD()
-        assert (display.width, display.height) == size
+        display = epaper.epaper(display_config.driver_name).EPD()
+        assert (display.width, display.height) == display_config.size
         return display
     except ModuleNotFoundError:
         from .epd_emulator import EpdEmulator
 
-        return EpdEmulator(size=size)
+        return EpdEmulator(size=display_config.size)
