@@ -108,4 +108,6 @@ def pack_named_tuple(args, named_tuple_type):
             assert none_type is type(None)  # unions other than Optional not yet supported
             if hasattr(inner_type, "_asdict"):
                 args[member] = pack_named_tuple(args[member], inner_type)
+        elif get_origin(desired_type) is tuple:
+            args[member] = tuple(args[member])
     return named_tuple_type(**args)
