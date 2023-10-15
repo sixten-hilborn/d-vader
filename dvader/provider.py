@@ -18,8 +18,19 @@ class Provider:
 
         return Model(
             size=self.config.display.size,
+            render=self.config.render,
             temperatures=temperatures,
             calendar_entries=calendar_entries,
+            datetime=datetime.now(),
+        )
+
+    def generate_config_model(self):
+        """Similar to generate_model but does not fetch data from remote sources"""
+        return Model(
+            size=self.config.display.size,
+            render=self.config.render,
+            temperatures=None,
+            calendar_entries=None,
             datetime=datetime.now(),
         )
 

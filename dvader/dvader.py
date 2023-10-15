@@ -15,8 +15,8 @@ def main():
         running = True
         while running:
             model = provider.generate_model()
-            html_content = generate_html_file(model, template_filename="d-vader.html")
-            image = render_html_to_image(html_content, size=model.size)
+            with generate_html_file(model, template_filename="d-vader.html") as html_content:
+                image = render_html_to_image(html_content, size=model.size)
 
             display.init()
             display.show(image)

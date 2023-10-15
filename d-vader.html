@@ -2,16 +2,17 @@
 
 <head>
   <title>D-vader page</title>
-  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}" />
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="{{ url_for('styles') }}"
+  />
 </head>
 
 <body class="text">
-  <div style="width:{{ model.width }}px;height:{{ model.height }}px;">
-    <div>
-      <p>Weather and date and stuff</p>
-    </div>
+  <div style="width:{{ model.width }}px; height:{{ model.height }}px;">
     <div class="wrapper">
-      <div class="weather-box">
+      <div class="box weather">
         {% if model.temperatures %}
           {{ "{:.1f}".format(model.temperatures.current.celsius) }} °C ({{ "{:.1f}".format(model.temperatures.min.celsius)
           }} - {{ "{:.1f}".format(model.temperatures.max.celsius) }} °C)
@@ -20,8 +21,8 @@
         {% endif %}
       </div>
       <div class="box">Date: {{ "{0:%a}, {1} {0:%b}".format(model.datetime, model.datetime.day) }}</div>
-      <div class="box">Time: {{ model.datetime.strftime('%H:%M') }}</div>
-      <div class="cal-box">
+      <div class="box time">{{ model.datetime.strftime('%H:%M') }}</div>
+      <div class="box cal">
         {% if model.calendar_entries is not none %}
           {% for event, directions, calendar in model.calendar_entries: %}
             {{calendar.name[0]}} {{event.time.start.strftime('%H:%M')}} {{event.summary}}

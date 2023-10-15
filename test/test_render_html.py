@@ -1,5 +1,5 @@
 from dvader.render_html import render_html_to_image, generate_html_file
-from dvader.model import Model
+from dvader.model import Model, Render
 from datetime import datetime
 from pathlib import Path
 import unittest
@@ -13,17 +13,18 @@ class TestRenderHtml(unittest.TestCase):
             template_dir = Path(tmpdirname)
             with open(template_dir / filename, "w") as f:
                 f.write("<body>{{ model.width }}</body>")
-            html_file = generate_html_file(
+            with generate_html_file(
                 Model(
                     size=(400, 0),
+                    render=Render(),
                     temperatures=None,
                     calendar_entries=[],
                     datetime=datetime.now(),
                 ),
                 template_filename=filename,
                 template_dir=template_dir,
-            )
-        self.assertEqual(html_file, "<body>400</body>")
+            ) as html_file:
+                self.assertEqual(html_file, "<body>400</body>")
 
     def test_render_html_to_image(self):
         image = render_html_to_image("<html></html>", (400, 300))

@@ -8,6 +8,18 @@ class Display(NamedTuple):
     size: Tuple[int, int]
 
 
+class Margin(NamedTuple):
+    left: int = 0
+    top: int = 0
+    bottom: int = 0
+    right: int = 0
+
+
+class Render(NamedTuple):
+    debug: bool = False
+    margin: Margin = Margin()
+
+
 class Location(NamedTuple):
     latitude: float
     longitude: float
@@ -26,6 +38,7 @@ class Directions(NamedTuple):
 
 class Config(NamedTuple):
     display: Display
+    render: Render = Render()
     location: Optional[Location] = None
     email: Optional[str] = None
     address: Optional[str] = None
