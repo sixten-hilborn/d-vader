@@ -17,7 +17,7 @@ class Provider:
         calendar_entries = self._get_calendar()
 
         return Model(
-            size=self.config.size,
+            size=self.config.display.size,
             temperatures=temperatures,
             calendar_entries=calendar_entries,
             datetime=datetime.now(),
@@ -72,7 +72,7 @@ class Provider:
             return self._apply_directions(entries)
         except Exception as e:
             logging.error(f"Could not fetch calendar: {e}")
-            return []
+            return None
 
     def _apply_directions(self, entries: List[CalendarEntry]) -> List[CalendarEntry]:
         if not self.config.directions or not self.config.address:

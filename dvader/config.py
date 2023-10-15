@@ -1,5 +1,11 @@
 from pathlib import Path
-from typing import NamedTuple, Tuple, Optional, List
+from typing import NamedTuple, Tuple, Optional, Union, List, get_type_hints, get_origin, get_args
+import json
+
+
+class Display(NamedTuple):
+    driver_name: str
+    size: Tuple[int, int]
 
 
 class Location(NamedTuple):
@@ -19,7 +25,7 @@ class Directions(NamedTuple):
 
 
 class Config(NamedTuple):
-    size: Tuple[int, int]
+    display: Display
     location: Optional[Location] = None
     email: Optional[str] = None
     address: Optional[str] = None
@@ -46,11 +52,47 @@ def get_static_web_dir():
     return get_root_dir()
 
 
-def get_default_resolution():
-    """The resolution used by the emulator. Should ideally match the resolution of the display
-    that get_default_display_driver_name() refers to"""
-    return (800, 480)
+def load_or_default():
+    filename = 'dvader.json'
+    try:
+        with open(filename, 'r') as f:
+            return pack_named_tuple(json.load(f), Config)
+    except FileNotFoundError:
+        conf = default()
+        with open(filename, 'w') as f:
+            json.dump(unpack_named_tuple(conf), f, indent=4)
+        return conf
 
 
-def get_default_display_driver_name():
-    return "epd7in5_V2"
+def default():
+    return Config(display=Display(driver_name="epd7in5_V2", size=(800, 480)))
+
+
+def unpack_named_tuple(obj):
+    if isinstance(obj, dict):
+        return {key: unpack_named_tuple(value) for key, value in obj.items()}
+    elif isinstance(obj, list):
+        return [unpack_named_tuple(value) for value in obj]
+    elif hasattr(obj, "_asdict"):
+        return {key: unpack_named_tuple(value) for key, value in obj._asdict().items()}
+    elif isinstance(obj, tuple):
+        return tuple(unpack_named_tuple(value) for value in obj)
+    else:
+        return obj
+
+
+def pack_named_tuple(args, named_tuple_type):
+    hints = get_type_hints(named_tuple_type)
+    for member, desired_type in hints.items():
+        if hasattr(desired_type, "_asdict"):
+            args[member] = pack_named_tuple(args[member], desired_type)
+        elif get_origin(desired_type) is list:
+            inner_type, = get_args(desired_type)
+            if hasattr(inner_type, "_asdict"):
+                args[member] = [pack_named_tuple(elem, inner_type) for elem in args[member]]
+        elif get_origin(desired_type) is Union:
+            inner_type, none_type = get_args(desired_type)
+            assert none_type is type(None)  # unions other than Optional not yet supported
+            if hasattr(inner_type, "_asdict"):
+                args[member] = pack_named_tuple(args[member], inner_type)
+    return named_tuple_type(**args)
