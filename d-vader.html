@@ -5,13 +5,12 @@
   <link
     rel="stylesheet"
     type="text/css"
-    href="{{ url_for('static', filename='styles.css') }}"
+    href="{{ url_for('styles') }}"
   />
 </head>
 
 <body class="text">
-  <div style="width:{{ model.width }}px;height:{{ model.height }}px;">
-    <div></div>
+  <div style="width:{{ model.width }}px; height:{{ model.height }}px;">
     <div class="wrapper">
       <div class="box weather">
         {% if model.temperatures %}

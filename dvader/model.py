@@ -2,7 +2,7 @@ from typing import NamedTuple, Tuple, Optional, List
 from datetime import datetime
 from .calendar.base_provider import CalendarEvent
 from .directions.base_provider import Directions
-from .config import Calendar
+from .config import Calendar, Render
 
 
 class Temperature(NamedTuple):
@@ -31,6 +31,7 @@ class CalendarEntry(NamedTuple):
 
 class Model(NamedTuple):
     size: Tuple[int, int]
+    render: Render
     temperatures: Optional[Temperatures]
     calendar_entries: Optional[List[CalendarEntry]]
     datetime: datetime
