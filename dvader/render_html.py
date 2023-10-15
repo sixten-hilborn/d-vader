@@ -1,5 +1,5 @@
 from html2image import Html2Image
-from typing import Tuple
+from typing import Tuple, Optional
 from pathlib import Path
 from .config import get_template_web_dir, get_static_web_dir
 from .model import Model
@@ -20,7 +20,7 @@ def generate_html_file(model: Model, template_filename: str, template_dir: Path 
 
     tempfiles = []
 
-    def url_for(endpoint, *, filename: Path = Path()):
+    def url_for(endpoint, filename: Optional[Path] = None):
         """Emulate Flask's url_for for our use cases"""
 
         if endpoint == 'styles':
@@ -31,7 +31,7 @@ def generate_html_file(model: Model, template_filename: str, template_dir: Path 
             tempfiles.append(temp_filename)
             return temp_filename
 
-        assert endpoint == "static"
+        assert endpoint == "static" and filename is not None
         return get_static_web_dir() / filename
 
     try:
