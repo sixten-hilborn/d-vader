@@ -21,12 +21,16 @@ class WeatherSymbol(Enum):
 
 class WeatherEntry(NamedTuple):
     temperature: Temperature
+    precipitation_min: float
+    precipitation_max: float
+    precipitation_mean: float
     symbol: WeatherSymbol
     datetime: datetime
 
 
 class WeatherStatistics(NamedTuple):
     temperatures: ValueRange
+    precipitation_mean: float
     symbol: WeatherSymbol
 
 
@@ -55,6 +59,7 @@ class Weather(NamedTuple):
             temperatures=ValueRange(
                 min=min(temperatures(filtered)), max=max(temperatures(filtered))
             ),
+            precipitation_mean=sum(e.precipitation_mean for e in filtered),
             symbol=WeatherSymbol.VARIABLE_CLOUDINESS,
         )
 

@@ -134,6 +134,9 @@ class SMHI(BaseWeatherProvider):
             weather_data_entries.append(
                 WeatherEntry(
                     temperature=Temperature.from_celsius(value(params["t"])),
+                    precipitation_min=value(params["pmin"]),
+                    precipitation_max=value(params["pmax"]),
+                    precipitation_mean=value(params["pmean"]),
                     symbol=Wsymb2(value(params["Wsymb2"])).to_weather_symbol(),
                     datetime=dateutil.parser.isoparse(valid_time),
                 )

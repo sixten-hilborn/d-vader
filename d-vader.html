@@ -13,9 +13,10 @@
   <div style="width:{{ model.width }}px; height:{{ model.height }}px;">
     <div class="wrapper">
       <div class="box weather">
-        {% if model.temperatures %}
-          {{ "{:.1f}".format(model.temperatures.current.celsius) }} °C ({{ "{:.1f}".format(model.temperatures.min.celsius)
-          }} - {{ "{:.1f}".format(model.temperatures.max.celsius) }} °C)
+        {% if model.weather %}
+          {{ "{:.1f}".format(model.weather.temperatures.current.celsius) }} °C ({{ "{:.1f}".format(model.weather.temperatures.min.celsius)
+          }} - {{ "{:.1f}".format(model.weather.temperatures.max.celsius) }} °C) <br>
+          {{ "{:.1f}".format(model.weather.precipitation_mean) }} mm
         {% else %}
           No temperature available.
         {% endif %}
