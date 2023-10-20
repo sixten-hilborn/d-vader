@@ -61,6 +61,10 @@ class GoogleCalendar(BaseCalendarProvider):
             )
 
             for event in events_result.get("items", []):
+                # Skip private events
+                if event.get("visibility") == "private":
+                    continue
+
                 if event["start"].get("date"):
                     start_date = datetime.date.fromisoformat(event["start"].get("date"))
                     end_date = datetime.date.fromisoformat(event["end"].get("date"))

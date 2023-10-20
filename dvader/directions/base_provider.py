@@ -15,6 +15,7 @@ class TransitDetails(NamedTuple):
 
 class Directions(NamedTuple):
     departure_time: datetime
+    arrival_time: datetime
     details: Union[WalkingDetails, TransitDetails]
 
 

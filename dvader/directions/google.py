@@ -30,20 +30,34 @@ class GoogleMaps(BaseDirectionsProvider):
 
         directions_list = []
         if "departure_time" not in legs:
+            steps = legs.get("steps")
+            if len(steps) == 1 and steps[0]["travel_mode"] == "WALKING":
+                directions_list.append(
+                    Directions(
+                        departure_time=arrival_time - datetime.timedelta(seconds=steps[0]["duration"]["value"]),
+                        arrival_time=arrival_time,
+                        details=WalkingDetails(),
+                    )
+                )
             return directions_list
         start_time = datetime.datetime.fromtimestamp(legs["departure_time"]["value"])
         for step in legs["steps"]:
             mode = step["travel_mode"]
             if mode == "WALKING":
                 directions_list.append(
-                    Directions(departure_time=start_time, details=WalkingDetails())
+                    Directions(
+                        departure_time=start_time,
+                        arrival_time=start_time
+                        + datetime.timedelta(seconds=step["duration"]["value"]),
+                        details=WalkingDetails(),
+                    )
                 )
             elif mode == "TRANSIT":
                 transit_details = step["transit_details"]
                 departure_time = datetime.datetime.fromtimestamp(
                     transit_details["departure_time"]["value"]
                 )
-                start_time = datetime.datetime.fromtimestamp(
+                transit_arrival_time = datetime.datetime.fromtimestamp(
                     transit_details["arrival_time"]["value"]
                 )
                 line = transit_details["line"]
@@ -53,6 +67,7 @@ class GoogleMaps(BaseDirectionsProvider):
                 directions_list.append(
                     Directions(
                         departure_time=departure_time,
+                        arrival_time=transit_arrival_time,
                         details=TransitDetails(
                             line_name=line_name,
                             destination_name=transit_details["headsign"],
@@ -60,6 +75,7 @@ class GoogleMaps(BaseDirectionsProvider):
                         ),
                     )
                 )
+                start_time = transit_arrival_time
             else:
                 logging.warn(f"Unknown or unsupported travel mode: {mode}")
 

@@ -26,10 +26,16 @@
         {% if model.calendar_entries is not none %}
           {% for event, directions, calendar in model.calendar_entries: %}
             {{calendar.name[0]}} {{event.time.start.strftime('%H:%M')}} {{event.summary}}
-            {% if directions|length >= 2 and directions[0].details.line_name is not defined and directions[1].details.line_name is defined: %}
-              🚶 {{directions[0].departure_time.strftime("%H:%M")}} →
-              <img src="{{directions[1].details.icon_url}}" width="16" height="16">
-              {{directions[1].details.line_name}} {{directions[1].details.destination_name}} at {{directions[1].departure_time.strftime("%H:%M")}}
+            {% if directions is not none %}
+              🚶 {{directions.leave_home.departure_time.strftime("%H:%M")}}
+              {% if directions.first_transit is not none %}
+              →
+              <img src="{{directions.first_transit.details.icon_url}}" width="16" height="16">
+              {{directions.first_transit.details.line_name}} {{directions.first_transit.details.destination_name}}
+              at {{directions.first_transit.departure_time.strftime("%H:%M")}}
+              → 
+              {{directions.arrival_time.strftime("%H:%M")}}
+              {% endif %}
             {% endif %}
             <br/>
           {% endfor %}
