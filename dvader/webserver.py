@@ -5,7 +5,7 @@ from .config import (
     load_or_default as load_or_default_config,
 )
 from .provider import Provider
-from .model import Model, Temperature, Temperatures
+from .model import Model, Temperature, Temperatures, Weather
 from datetime import datetime
 
 
@@ -35,10 +35,13 @@ def test1():
     test_data = Model(
         size=config.display.size,
         render=config.render,
-        temperatures=Temperatures(
-            current=Temperature(0),
-            min=Temperature.from_celsius(-18),
-            max=Temperature.from_celsius(32),
+        weather=Weather(
+            temperatures=Temperatures(
+                current=Temperature(0),
+                min=Temperature.from_celsius(-18),
+                max=Temperature.from_celsius(32),
+            ),
+            precipitation_mean=2.1,
         ),
         calendar_entries=[],
         datetime=datetime.now(),

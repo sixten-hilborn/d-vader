@@ -23,6 +23,11 @@ class Temperatures(NamedTuple):
     max: Temperature
 
 
+class Weather(NamedTuple):
+    temperatures: Temperatures
+    precipitation_mean: float
+
+
 class SimpleDirections(NamedTuple):
     leave_home: Directions  # .details is always WalkingDetails
     first_transit: Optional[Directions]  # .details is always TransitDetails
@@ -38,7 +43,7 @@ class CalendarEntry(NamedTuple):
 class Model(NamedTuple):
     size: Tuple[int, int]
     render: Render
-    temperatures: Optional[Temperatures]
+    weather: Optional[Weather]
     calendar_entries: Optional[List[CalendarEntry]]
     datetime: datetime
 

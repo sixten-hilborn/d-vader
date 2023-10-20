@@ -1,4 +1,4 @@
-from .model import Model, Temperatures, CalendarEntry, SimpleDirections
+from .model import Model, Temperatures, CalendarEntry, SimpleDirections, Weather
 from .config import Config
 from .weather.smhi import SMHI
 from .calendar.google import GoogleCalendar, CalendarEvent, TimeRange, DayRange
@@ -13,13 +13,13 @@ class Provider:
         self.config = config
 
     def generate_model(self):
-        temperatures = self._get_temperatures()
+        weather = self._get_weather()
         calendar_entries = self._get_calendar()
 
         return Model(
             size=self.config.display.size,
             render=self.config.render,
-            temperatures=temperatures,
+            weather=weather,
             calendar_entries=calendar_entries,
             datetime=datetime.now(),
         )
@@ -29,12 +29,12 @@ class Provider:
         return Model(
             size=self.config.display.size,
             render=self.config.render,
-            temperatures=None,
+            weather=None,
             calendar_entries=None,
             datetime=datetime.now(),
         )
 
-    def _get_temperatures(self):
+    def _get_weather(self):
         if not self.config.email or not self.config.location:
             return None
 
@@ -44,10 +44,13 @@ class Provider:
                 self.config.location,
             ).get_weather()
             stats = weather.statistics_today()
-            return Temperatures(
-                current=weather.current_weather().temperature,
-                min=stats.temperatures.min,
-                max=stats.temperatures.max,
+            return Weather(
+                temperatures=Temperatures(
+                    current=weather.current_weather().temperature,
+                    min=stats.temperatures.min,
+                    max=stats.temperatures.max,
+                ),
+                precipitation_mean=stats.precipitation_mean,
             )
         except Exception as e:
             logging.error(f"Could not fetch temperature: {e}")
@@ -66,7 +69,7 @@ class Provider:
                     google_calendar_id=calendar.calendar_id
                 ):
                     entries.append(
-                        CalendarEntry(event=event, directions=[], calendar=calendar)
+                        CalendarEntry(event=event, directions=None, calendar=calendar)
                     )
 
             tz = _find_tzinfo(entries)
@@ -125,7 +128,9 @@ class Provider:
                     first_transit=directions[1],
                     arrival_time=directions[-1].arrival_time,
                 )
-            elif len(directions) == 1 and not hasattr(directions[0].details, "line_name"):
+            elif len(directions) == 1 and not hasattr(
+                directions[0].details, "line_name"
+            ):
                 return SimpleDirections(
                     leave_home=directions[0],
                     first_transit=None,

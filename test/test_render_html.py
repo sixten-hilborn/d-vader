@@ -17,7 +17,7 @@ class TestRenderHtml(unittest.TestCase):
                 Model(
                     size=(400, 0),
                     render=Render(),
-                    temperatures=None,
+                    weather=None,
                     calendar_entries=[],
                     datetime=datetime.now(),
                 ),
