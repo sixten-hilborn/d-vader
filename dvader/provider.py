@@ -1,10 +1,10 @@
-from .model import Model, Temperatures, CalendarEntry
+from .model import Model, Temperatures, CalendarEntry, SimpleDirections
 from .config import Config
 from .weather.smhi import SMHI
 from .calendar.google import GoogleCalendar, CalendarEvent, TimeRange, DayRange
 from .directions.google import GoogleMaps
 from datetime import datetime, timedelta
-from typing import List
+from typing import List, Optional
 import logging
 
 
@@ -53,7 +53,7 @@ class Provider:
             logging.error(f"Could not fetch temperature: {e}")
             return None
 
-    def _get_calendar(self) -> List[CalendarEntry]:
+    def _get_calendar(self) -> Optional[List[CalendarEntry]]:
         try:
             now = datetime.utcnow()
             to_date = now + timedelta(days=1)
@@ -104,19 +104,38 @@ class Provider:
 
     def _try_get_directions(
         self, event: CalendarEvent, directions_provider: GoogleMaps
-    ):
+    ) -> Optional[SimpleDirections]:
         assert self.config.address
         try:
             if not event.location or not isinstance(event.time, TimeRange):
-                return []
-            return directions_provider.get_directions(
+                return None
+            directions = directions_provider.get_directions(
                 origin=self.config.address,
                 destination=event.location,
                 arrival_time=event.time.start,
             )
+
+            if (
+                len(directions) >= 2
+                and not hasattr(directions[0].details, "line_name")
+                and hasattr(directions[1].details, "line_name")
+            ):
+                return SimpleDirections(
+                    leave_home=directions[0],
+                    first_transit=directions[1],
+                    arrival_time=directions[-1].arrival_time,
+                )
+            elif len(directions) == 1 and not hasattr(directions[0].details, "line_name"):
+                return SimpleDirections(
+                    leave_home=directions[0],
+                    first_transit=None,
+                    arrival_time=directions[-1].arrival_time,
+                )
+
+            return None
         except Exception as e:
             logging.error(f"Could not fetch directions: {e}")
-            return []
+            return None
 
 
 def _find_tzinfo(entries: List[CalendarEntry]):

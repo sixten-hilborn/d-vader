@@ -23,9 +23,15 @@ class Temperatures(NamedTuple):
     max: Temperature
 
 
+class SimpleDirections(NamedTuple):
+    leave_home: Directions  # .details is always WalkingDetails
+    first_transit: Optional[Directions]  # .details is always TransitDetails
+    arrival_time: datetime
+
+
 class CalendarEntry(NamedTuple):
     event: CalendarEvent
-    directions: List[Directions]
+    directions: Optional[SimpleDirections]
     calendar: Calendar
 
 
