@@ -69,7 +69,7 @@ class Provider:
                     google_calendar_id=calendar.calendar_id
                 ):
                     entries.append(
-                        CalendarEntry(event=event, directions=[], calendar=calendar)
+                        CalendarEntry(event=event, directions=None, calendar=calendar)
                     )
 
             tz = _find_tzinfo(entries)
@@ -128,7 +128,9 @@ class Provider:
                     first_transit=directions[1],
                     arrival_time=directions[-1].arrival_time,
                 )
-            elif len(directions) == 1 and not hasattr(directions[0].details, "line_name"):
+            elif len(directions) == 1 and not hasattr(
+                directions[0].details, "line_name"
+            ):
                 return SimpleDirections(
                     leave_home=directions[0],
                     first_transit=None,
