@@ -20,6 +20,7 @@ class TestRenderHtml(unittest.TestCase):
                     weather=None,
                     calendar_entries=[],
                     datetime=datetime.now(),
+                    wifi=None,
                 ),
                 template_filename=filename,
                 template_dir=template_dir,

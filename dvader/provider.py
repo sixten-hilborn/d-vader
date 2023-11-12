@@ -1,4 +1,11 @@
-from .model import Model, Temperatures, CalendarEntry, SimpleDirections, Weather
+from .model import (
+    Model,
+    Temperatures,
+    CalendarEntry,
+    SimpleDirections,
+    Weather,
+    WifiQrCode,
+)
 from .config import Config
 from .weather.smhi import SMHI
 from .calendar.google import GoogleCalendar, CalendarEvent, TimeRange, DayRange
@@ -6,6 +13,9 @@ from .directions.google import GoogleMaps
 from datetime import datetime, timedelta
 from typing import List, Optional
 import logging
+import wifi_qrcode_generator.generator
+import base64
+from io import BytesIO
 
 
 class Provider:
@@ -22,6 +32,7 @@ class Provider:
             weather=weather,
             calendar_entries=calendar_entries,
             datetime=datetime.now(),
+            wifi=self._get_wifi(),
         )
 
     def generate_config_model(self):
@@ -32,6 +43,7 @@ class Provider:
             weather=None,
             calendar_entries=None,
             datetime=datetime.now(),
+            wifi=None,
         )
 
     def _get_weather(self):
@@ -141,6 +153,21 @@ class Provider:
         except Exception as e:
             logging.error(f"Could not fetch directions: {e}")
             return None
+
+    def _get_wifi(self):
+        if not self.config.wifi:
+            return None
+        qr_code = wifi_qrcode_generator.generator.wifi_qrcode(
+            ssid=self.config.wifi.ssid,
+            hidden=self.config.wifi.hidden,
+            authentication_type=self.config.wifi.authentication_type,
+            password=self.config.wifi.password,
+        )
+        qr_image = qr_code.make_image()
+        buffered = BytesIO()
+        qr_image.save(buffered, format="PNG")
+        image_str = base64.b64encode(buffered.getvalue())
+        return WifiQrCode(ssid=self.config.wifi.ssid, image_base64=image_str)
 
 
 def _find_tzinfo(entries: List[CalendarEntry]):

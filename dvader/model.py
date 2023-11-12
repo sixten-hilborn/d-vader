@@ -40,12 +40,18 @@ class CalendarEntry(NamedTuple):
     calendar: Calendar
 
 
+class WifiQrCode(NamedTuple):
+    ssid: str
+    image_base64: bytes
+
+
 class Model(NamedTuple):
     size: Tuple[int, int]
     render: Render
     weather: Optional[Weather]
     calendar_entries: Optional[List[CalendarEntry]]
     datetime: datetime
+    wifi: Optional[WifiQrCode]
 
     @property
     def width(self):

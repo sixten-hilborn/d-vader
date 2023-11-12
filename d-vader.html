@@ -21,7 +21,7 @@
           No temperature available.
         {% endif %}
       </div>
-      <div class="box">Date: {{ "{0:%a}, {1} {0:%b}".format(model.datetime, model.datetime.day) }}</div>
+      <div class="box">{{ "{0:%a}, {1} {0:%b}".format(model.datetime, model.datetime.day) }}</div>
       <div class="box time">{{ model.datetime.strftime('%H:%M') }}</div>
       <div class="box cal">
         {% if model.calendar_entries is not none %}
@@ -42,6 +42,14 @@
           {% endfor %}
         {% else %}
           Calendar not available.
+        {% endif %}
+      </div>
+      <div class="box">
+        {% if model.wifi is not none %}
+          <img alt="WiFi" width="16" height="16" src="{{ url_for('static', filename='images/wifi-logo.svg') }}" />
+          <span style="font-size: 0.8em;">{{model.wifi.ssid}}</span>
+          <br/>
+          <img alt="Wifi QR Code" width="120" height="120" src="data:image/png;base64,{{model.wifi.image_base64.decode('utf-8')}}" />
         {% endif %}
       </div>
     </div>

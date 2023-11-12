@@ -1,5 +1,14 @@
 from pathlib import Path
-from typing import NamedTuple, Tuple, Optional, Union, List, get_type_hints, get_origin, get_args
+from typing import (
+    NamedTuple,
+    Tuple,
+    Optional,
+    Union,
+    List,
+    get_type_hints,
+    get_origin,
+    get_args,
+)
 import json
 
 
@@ -36,6 +45,13 @@ class Directions(NamedTuple):
     key: str
 
 
+class Wifi(NamedTuple):
+    ssid: str
+    password: str
+    authentication_type: str = "WPA"
+    hidden: bool = False
+
+
 class Config(NamedTuple):
     display: Display
     render: Render = Render()
@@ -44,6 +60,7 @@ class Config(NamedTuple):
     address: Optional[str] = None
     calendars: List[Calendar] = []
     directions: Optional[Directions] = None
+    wifi: Optional[Wifi] = None
 
 
 def get_dvader_dir():
@@ -66,13 +83,13 @@ def get_static_web_dir():
 
 
 def load_or_default():
-    filename = 'dvader.json'
+    filename = "dvader.json"
     try:
-        with open(filename, 'r') as f:
+        with open(filename, "r") as f:
             return pack_named_tuple(json.load(f), Config)
     except FileNotFoundError:
         conf = default()
-        with open(filename, 'w') as f:
+        with open(filename, "w") as f:
             json.dump(unpack_named_tuple(conf), f, indent=4)
         return conf
 
@@ -100,14 +117,22 @@ def pack_named_tuple(args, named_tuple_type):
         if hasattr(desired_type, "_asdict"):
             args[member] = pack_named_tuple(args[member], desired_type)
         elif get_origin(desired_type) is list:
-            inner_type, = get_args(desired_type)
+            (inner_type,) = get_args(desired_type)
             if hasattr(inner_type, "_asdict"):
-                args[member] = [pack_named_tuple(elem, inner_type) for elem in args[member]]
+                args[member] = [
+                    pack_named_tuple(elem, inner_type) for elem in args[member]
+                ]
         elif get_origin(desired_type) is Union:
             inner_type, none_type = get_args(desired_type)
-            assert none_type is type(None)  # unions other than Optional not yet supported
+            assert none_type is type(
+                None
+            )  # unions other than Optional not yet supported
             if hasattr(inner_type, "_asdict"):
-                args[member] = pack_named_tuple(args[member], inner_type)
+                args[member] = (
+                    pack_named_tuple(args[member], inner_type)
+                    if args[member] is not None
+                    else None
+                )
         elif get_origin(desired_type) is tuple:
             args[member] = tuple(args[member])
     return named_tuple_type(**args)
