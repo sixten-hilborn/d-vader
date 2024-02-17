@@ -38,3 +38,7 @@ Run unit tests with:
 ```bash
 python -m unittest
 ```
+
+## Raspberry Pi config
+
+Use [this script](https://gist.github.com/alhafoudh/b27870eb92542d3da6453b1a64652089) to install a font that supports emojis (based on [this answer](https://raspberrypi.stackexchange.com/a/104182)).
