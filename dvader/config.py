@@ -60,6 +60,7 @@ class Config(NamedTuple):
     address: Optional[str] = None
     calendars: List[Calendar] = []
     directions: Optional[Directions] = None
+    address_walk_offset: int = 0  # in seconds
     wifi: Optional[Wifi] = None
 
 

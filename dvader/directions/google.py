@@ -14,7 +14,11 @@ class GoogleMaps(BaseDirectionsProvider):
         self.gmaps = googlemaps.Client(key=key)
 
     def get_directions(
-        self, origin: str, destination: str, arrival_time: datetime.datetime
+        self,
+        origin: str,
+        destination: str,
+        arrival_time: datetime.datetime,
+        start_offset: datetime.timedelta,
     ) -> list[Directions]:
         directions_result = self.gmaps.directions(
             origin=origin,
@@ -34,13 +38,18 @@ class GoogleMaps(BaseDirectionsProvider):
             if len(steps) == 1 and steps[0]["travel_mode"] == "WALKING":
                 directions_list.append(
                     Directions(
-                        departure_time=arrival_time - datetime.timedelta(seconds=steps[0]["duration"]["value"]),
+                        departure_time=arrival_time
+                        - datetime.timedelta(seconds=steps[0]["duration"]["value"])
+                        - start_offset,
                         arrival_time=arrival_time,
                         details=WalkingDetails(),
                     )
                 )
             return directions_list
-        start_time = datetime.datetime.fromtimestamp(legs["departure_time"]["value"])
+        start_time = (
+            datetime.datetime.fromtimestamp(legs["departure_time"]["value"])
+            - start_offset
+        )
         for step in legs["steps"]:
             mode = step["travel_mode"]
             if mode == "WALKING":
