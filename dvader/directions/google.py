@@ -20,7 +20,7 @@ class GoogleMaps(BaseDirectionsProvider):
         arrival_time: datetime.datetime,
         start_offset: datetime.timedelta,
     ) -> list[Directions]:
-        directions_result = self.gmaps.directions(
+        directions_result = self.gmaps.directions(  # type: ignore
             origin=origin,
             destination=destination,
             mode="transit",
