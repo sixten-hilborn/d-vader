@@ -45,6 +45,7 @@ def test1():
         ),
         calendar_entries=[],
         datetime=datetime.now(),
+        wifi=None,
     )
     return render_template("d-vader.html", model=test_data)
 

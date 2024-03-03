@@ -128,6 +128,7 @@ class Provider:
                 origin=self.config.address,
                 destination=event.location,
                 arrival_time=event.time.start,
+                start_offset=timedelta(seconds=self.config.address_walk_offset)
             )
 
             if (
