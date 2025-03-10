@@ -102,7 +102,7 @@ class Provider:
 
     def _apply_directions(self, entries: List[CalendarEntry]) -> List[CalendarEntry]:
         if not self.config.directions or not self.config.address:
-            return []
+            return entries
         assert self.config.directions.service == "google"
         directions_provider = GoogleMaps(key=self.config.directions.key)
 
