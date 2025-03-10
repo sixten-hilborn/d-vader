@@ -92,4 +92,5 @@ class GoogleCalendar(BaseCalendarProvider):
 
 
 def to_rfc3339(dt: datetime.datetime):
-    return dt.isoformat() + "Z"
+    assert dt.utcoffset() == datetime.timedelta(), "datetime must be in UTC"
+    return dt.replace(tzinfo=None).isoformat() + "Z"

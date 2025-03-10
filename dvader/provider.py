@@ -10,7 +10,7 @@ from .config import Config
 from .weather.smhi import SMHI
 from .calendar.google import GoogleCalendar, CalendarEvent, TimeRange, DayRange
 from .directions.google import GoogleMaps
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 import logging
 import wifi_qrcode_generator.generator
@@ -70,7 +70,7 @@ class Provider:
 
     def _get_calendar(self) -> Optional[List[CalendarEntry]]:
         try:
-            now = datetime.utcnow()
+            now = datetime.now(timezone.utc)
             to_date = now + timedelta(days=1)
             google_calendar = GoogleCalendar(from_date=now, to_date=to_date)
 
