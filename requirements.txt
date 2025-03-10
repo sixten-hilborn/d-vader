@@ -1,6 +1,6 @@
 Jinja2
 flask
-html2image
+html2image==2.0.3
 Pillow
 pygame
 waveshare-epaper; sys_platform == 'linux'
