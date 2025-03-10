@@ -71,7 +71,7 @@ class Provider:
     def _get_calendar(self) -> Optional[List[CalendarEntry]]:
         try:
             now = datetime.now(timezone.utc)
-            to_date = now + timedelta(days=1)
+            to_date = now + timedelta(hours=18)
             google_calendar = GoogleCalendar(from_date=now, to_date=to_date)
 
             entries: List[CalendarEntry] = []
