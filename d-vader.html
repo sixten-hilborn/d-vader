@@ -16,7 +16,9 @@
         {% if model.weather %}
           {{ "{:.1f}".format(model.weather.temperatures.current.celsius) }} °C ({{ "{:.1f}".format(model.weather.temperatures.min.celsius)
           }} - {{ "{:.1f}".format(model.weather.temperatures.max.celsius) }} °C) <br>
-          {{ "{:.1f}".format(model.weather.precipitation_mean) }} mm
+          {% if model.weather.precipitation_mean > 0.0 %}
+            {{ "{:.1f}".format(model.weather.precipitation_mean) }} mm
+          {% endif %}
         {% else %}
           No temperature available.
         {% endif %}
