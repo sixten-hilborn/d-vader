@@ -6,7 +6,7 @@ from enum import Enum
 import dateutil.parser
 
 
-# Reference: https://opendata.smhi.se/apidocs/metfcst/parameters.html#parameter-wsymb
+# Reference: https://opendata.smhi.se/metfcst/snow1gv1/parameters
 class Wsymb2(Enum):
     CLEAR_SKY = 1
     NEARLY_CLEAR_SKY = 2
@@ -105,11 +105,11 @@ class SMHI(BaseWeatherProvider):
         self.location = location
 
     def get_weather(self):
-        # Reference: https://opendata.smhi.se/apidocs/metfcst/get-forecast.html#get-point-forecast
+        # Reference: https://opendata.smhi.se/metfcst/snow1gv1/get_point_forecast
 
         url = (
             "https://opendata-download-metfcst.smhi.se"
-            "/api/category/pmp3g/version/2/geotype/point/lon/{:.6f}/lat/{:.6f}/data.json"
+            "/api/category/snow1g/version/1/geotype/point/lon/{:.6f}/lat/{:.6f}/data.json"
         ).format(self.location.longitude, self.location.latitude)
 
         headers = {"User-Agent": self.smhi_self_id}
@@ -119,25 +119,18 @@ class SMHI(BaseWeatherProvider):
         weather_data = response_data["timeSeries"]
         logging.debug("get_weather() - {}".format(weather_data))
 
-        def value(param):
-            values = param["values"]
-            assert len(values) == 1
-            return values[0]
-
         weather_data_entries = []
         for data in weather_data:
-            valid_time = data["validTime"]
-            params = {}
-            for param in data["parameters"]:
-                params[param["name"]] = param
+            valid_time = data["time"]
+            params = data["data"]
 
             weather_data_entries.append(
                 WeatherEntry(
-                    temperature=Temperature.from_celsius(value(params["t"])),
-                    precipitation_min=value(params["pmin"]),
-                    precipitation_max=value(params["pmax"]),
-                    precipitation_mean=value(params["pmean"]),
-                    symbol=Wsymb2(value(params["Wsymb2"])).to_weather_symbol(),
+                    temperature=Temperature.from_celsius(params["air_temperature"]),
+                    precipitation_min=params["precipitation_amount_min"],
+                    precipitation_max=params["precipitation_amount_max"],
+                    precipitation_mean=params["precipitation_amount_mean"],
+                    symbol=Wsymb2(params["symbol_code"]).to_weather_symbol(),
                     datetime=dateutil.parser.isoparse(valid_time),
                 )
             )
