@@ -4,7 +4,6 @@ from datetime import datetime
 from pathlib import Path
 import unittest
 import tempfile
-import os
 
 
 class TestRenderHtml(unittest.TestCase):
@@ -28,7 +27,6 @@ class TestRenderHtml(unittest.TestCase):
             ) as html_file:
                 self.assertEqual(html_file, "<body>400</body>")
 
-    @unittest.skipIf(os.environ.get('CI') == 'true', "html2image currently not working in sandbox environment")
     def test_render_html_to_image(self):
         image = render_html_to_image("<html></html>", (400, 300))
         self.assertEqual(image.width, 400)
